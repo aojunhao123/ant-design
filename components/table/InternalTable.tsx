@@ -18,6 +18,8 @@ import type { Breakpoint } from '../_util/responsiveObserver';
 import scrollTo from '../_util/scrollTo';
 import type { AnyObject } from '../_util/type';
 import { devUseWarning } from '../_util/warning';
+import { useWebMCPRegister } from '../_util/webmcp';
+import type { WebMCPConfig } from '../_util/webmcp';
 import ConfigProvider from '../config-provider';
 import type { ConfigConsumerProps } from '../config-provider/context';
 import { ConfigContext, useComponentConfig } from '../config-provider/context';
@@ -186,6 +188,7 @@ export interface TableProps<RecordType = AnyObject>
   sortDirections?: SortOrder[];
   showSorterTooltip?: boolean | SorterTooltipProps;
   virtual?: boolean;
+  webMCP?: WebMCPConfig;
 }
 
 /** Same as `TableProps` but we need record parent render times */
@@ -232,6 +235,8 @@ const InternalTable = <RecordType extends AnyObject = AnyObject>(
     title,
     showHeader,
   } = props;
+
+  useWebMCPRegister('table', props);
 
   const warning = devUseWarning('Table');
 

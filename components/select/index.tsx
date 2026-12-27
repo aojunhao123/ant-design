@@ -22,6 +22,7 @@ import genPurePanel from '../_util/PurePanel';
 import type { InputStatus } from '../_util/statusUtils';
 import { getMergedStatus, getStatusClassNames } from '../_util/statusUtils';
 import { devUseWarning } from '../_util/warning';
+import { useWebMCPRegister } from '../_util/webmcp';
 import type { Variant } from '../config-provider';
 import { ConfigContext, useComponentConfig } from '../config-provider/context';
 import DefaultRenderEmpty from '../config-provider/defaultRenderEmpty';
@@ -230,6 +231,8 @@ const InternalSelect = <
     popupOverflow,
     autoComplete,
   } = React.useContext(ConfigContext);
+
+  useWebMCPRegister('select', props);
 
   const [locale] = useLocale('global');
 

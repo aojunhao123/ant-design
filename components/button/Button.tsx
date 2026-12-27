@@ -14,6 +14,8 @@ import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticT
 import { isNumber, isPlainObject } from '../_util/is';
 import { devUseWarning } from '../_util/warning';
 import Wave from '../_util/wave';
+import { useWebMCPRegister } from '../_util/webmcp';
+import type { WebMCPConfig } from '../_util/webmcp';
 import { useComponentConfig } from '../config-provider/context';
 import DisabledContext from '../config-provider/DisabledContext';
 import useSize from '../config-provider/hooks/useSize';
@@ -96,6 +98,7 @@ export interface ButtonProps extends BaseButtonProps, MergedHTMLAttributes {
   href?: string;
   htmlType?: ButtonHTMLType;
   autoInsertSpace?: boolean;
+  webMCP?: WebMCPConfig;
 }
 
 type LoadingConfigType = {
@@ -161,6 +164,7 @@ const InternalCompoundedButton = React.forwardRef<
     style,
     autoInsertSpace,
     autoFocus,
+    webMCP,
     ...rest
   } = props;
   const childNodes: React.ReactNode[] = toArray(children);
@@ -249,6 +253,8 @@ const InternalCompoundedButton = React.forwardRef<
   const buttonRef = useRef<HTMLButtonElement | HTMLAnchorElement>(null);
 
   const mergedRef = useComposeRef(ref, buttonRef);
+
+  useWebMCPRegister('button', props, buttonRef);
 
   const needInserted =
     childNodes.length === 1 && !icon && !isUnBorderedButtonVariant(mergedVariant);

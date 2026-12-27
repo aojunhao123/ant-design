@@ -6,6 +6,8 @@ import { clsx } from 'clsx';
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
 import { isPlainObject } from '../_util/is';
+import { useWebMCPRegister } from '../_util/webmcp';
+import type { WebMCPConfig } from '../_util/webmcp';
 import type { Variant } from '../config-provider';
 import { useComponentConfig } from '../config-provider/context';
 import DisabledContext, { DisabledContextProvider } from '../config-provider/DisabledContext';
@@ -76,6 +78,7 @@ export interface FormProps<Values = any> extends Omit<RcFormProps<Values>, 'form
   rootClassName?: string;
   variant?: Variant;
   tooltip?: FormTooltipProps;
+  webMCP?: WebMCPConfig;
 }
 
 const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props, ref) => {
@@ -119,6 +122,7 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
     classNames,
     styles,
     tooltip,
+    webMCP,
     ...restFormProps
   } = props;
 
@@ -203,6 +207,8 @@ const InternalForm: React.ForwardRefRenderFunction<FormRef, FormProps> = (props,
   const [wrapForm] = useForm(form);
   const { __INTERNAL__ } = wrapForm;
   __INTERNAL__.name = name;
+
+  useWebMCPRegister('form', props, wrapForm);
 
   const formContextValue: FormContextProps = {
     name,

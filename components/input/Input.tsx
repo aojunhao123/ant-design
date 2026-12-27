@@ -12,6 +12,7 @@ import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticT
 import type { InputStatus } from '../_util/statusUtils';
 import { getMergedStatus, getStatusClassNames } from '../_util/statusUtils';
 import { devUseWarning } from '../_util/warning';
+import { useWebMCPRegister } from '../_util/webmcp';
 import type { Variant } from '../config-provider';
 import { useComponentConfig } from '../config-provider/context';
 import DisabledContext from '../config-provider/DisabledContext';
@@ -153,6 +154,8 @@ const Input = forwardRef<InputRef, InputProps>((props, ref) => {
 
   const prefixCls = getPrefixCls('input', customizePrefixCls);
   const inputRef = useRef<InputRef>(null);
+
+  useWebMCPRegister('input', props, inputRef);
 
   // Style
   const rootCls = useCSSVarCls(prefixCls);

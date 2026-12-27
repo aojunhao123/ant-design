@@ -13,6 +13,7 @@ import { useAllowClear, useZIndex } from '../../_util/hooks';
 import { getMergedStatus, getStatusClassNames } from '../../_util/statusUtils';
 import type { AnyObject } from '../../_util/type';
 import { devUseWarning } from '../../_util/warning';
+import { useWebMCPRegister } from '../../_util/webmcp';
 import { ConfigContext, useComponentConfig } from '../../config-provider/context';
 import DisabledContext from '../../config-provider/DisabledContext';
 import useCSSVarCls from '../../config-provider/hooks/useCSSVarCls';
@@ -164,6 +165,8 @@ const generatePicker = <DateType extends AnyObject = AnyObject>(
       const mergedRootClassName = clsx(hashId, cssVarCls, rootCls, rootClassName);
 
       useImperativeHandle(ref, () => innerRef.current!);
+
+      useWebMCPRegister(pickerType, props);
 
       const additionalProps = {
         showToday: true,

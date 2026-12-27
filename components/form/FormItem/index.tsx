@@ -8,6 +8,7 @@ import { clsx } from 'clsx';
 import { isFunction, isPlainObject } from '../../_util/is';
 import { cloneElement } from '../../_util/reactNode';
 import { useDevWarning } from '../../_util/warning';
+import { useWebMCPRegister } from '../../_util/webmcp';
 import { ConfigContext } from '../../config-provider/context';
 import useCSSVarCls from '../../config-provider/hooks/useCSSVarCls';
 import { FormContext, NoStyleItemContext } from '../context';
@@ -128,6 +129,8 @@ function InternalFormItem<Values = any>(props: FormItemProps<Values>): React.Rea
   } = props;
   const { getPrefixCls } = React.useContext(ConfigContext);
   const { name: formName } = React.useContext(FormContext);
+
+  useWebMCPRegister('formItem', props);
 
   const mergedChildren = useChildren(children);
 

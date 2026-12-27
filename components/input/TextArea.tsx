@@ -16,6 +16,7 @@ import { isFunction } from '../_util/is';
 import type { InputStatus } from '../_util/statusUtils';
 import { getMergedStatus, getStatusClassNames } from '../_util/statusUtils';
 import { devUseWarning } from '../_util/warning';
+import { useWebMCPRegister } from '../_util/webmcp';
 import type { Variant } from '../config-provider';
 import { useComponentConfig } from '../config-provider/context';
 import DisabledContext from '../config-provider/DisabledContext';
@@ -144,6 +145,8 @@ const TextArea = forwardRef<TextAreaRef, TextAreaProps>((props, ref) => {
 
   // ===================== Ref ======================
   const innerRef = React.useRef<RcTextAreaRef>(null);
+
+  useWebMCPRegister('textArea', props, innerRef);
 
   React.useImperativeHandle(ref, () => ({
     resizableTextArea: innerRef.current?.resizableTextArea,

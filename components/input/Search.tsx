@@ -7,6 +7,8 @@ import fallbackProp from '../_util/fallbackProp';
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
 import type { GenerateSemantic } from '../_util/hooks/useMergeSemantic/semanticType';
 import { cloneElement } from '../_util/reactNode';
+import { useWebMCPRegister } from '../_util/webmcp';
+import type { WebMCPConfig } from '../_util/webmcp';
 import Button from '../button/Button';
 import type { ButtonProps, ButtonSemanticType } from '../button/Button';
 import { useComponentConfig } from '../config-provider/context';
@@ -59,6 +61,7 @@ export interface SearchProps extends InputProps {
   onPressEnter?: (e: React.KeyboardEvent<HTMLInputElement>) => void;
   classNames?: InputSearchSemanticAllType['classNamesAndFn'];
   styles?: InputSearchSemanticAllType['stylesAndFn'];
+  webMCP?: WebMCPConfig;
 }
 
 const Search = React.forwardRef<InputRef, SearchProps>((props, ref) => {
@@ -83,6 +86,7 @@ const Search = React.forwardRef<InputRef, SearchProps>((props, ref) => {
     classNames,
     styles,
     hidden,
+    webMCP,
     ...restProps
   } = props;
 
@@ -143,6 +147,8 @@ const Search = React.forwardRef<InputRef, SearchProps>((props, ref) => {
   const [hashId, cssVarCls] = useStyle(prefixCls);
 
   const inputRef = React.useRef<InputRef>(null);
+
+  useWebMCPRegister('search', props, inputRef);
 
   const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e?.target && e.type === 'click' && customOnSearch) {

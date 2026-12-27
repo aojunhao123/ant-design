@@ -19,6 +19,7 @@ import { isPlainObject } from '../_util/is';
 import type { InputStatus } from '../_util/statusUtils';
 import { getMergedStatus, getStatusClassNames } from '../_util/statusUtils';
 import { devUseWarning } from '../_util/warning';
+import { useWebMCPRegister } from '../_util/webmcp';
 import ConfigProvider from '../config-provider';
 import type { Variant } from '../config-provider';
 import { useComponentConfig } from '../config-provider/context';
@@ -122,6 +123,8 @@ const InternalInputNumber = React.forwardRef<RcInputNumberRef, InternalInputNumb
     const inputRef = React.useRef<RcInputNumberRef>(null);
 
     React.useImperativeHandle(ref, () => inputRef.current!);
+
+    useWebMCPRegister('inputNumber', props);
 
     const {
       rootClassName,

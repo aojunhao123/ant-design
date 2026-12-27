@@ -5,6 +5,7 @@ import { clsx } from 'clsx';
 import { useOrientation } from '../_util/hooks';
 import { useMergeSemantic, useSemanticRootStyle } from '../_util/hooks/useMergeSemantic';
 import { isNumber } from '../_util/is';
+import { useWebMCPRegister } from '../_util/webmcp';
 import { ConfigContext } from '../config-provider/context';
 import DisabledContext from '../config-provider/DisabledContext';
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
@@ -55,6 +56,8 @@ const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>((props, ref
     vertical,
     role = 'radiogroup',
   } = props;
+
+  useWebMCPRegister('radioGroup', props);
 
   const contextDisabled = React.useContext(DisabledContext);
   const mergedDisabled = disabled ?? contextDisabled;
